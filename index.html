@@ -180,21 +180,21 @@ body.sheet-mode .single-only{display:none!important}
         <div class="field-block single-only">
         <label class="field">
           <span class="field-label">Para</span>
-          <input type="text" id="inputPara" placeholder="Quién la recibe" maxlength="40" autocomplete="off">
+          <input type="text" id="inputPara" placeholder="Quién la recibe" autocomplete="off">
         </label>
         <div class="size-row" data-size-for="para"><span class="size-label">Tamaño del texto</span><button type="button" data-dir="-1" aria-label="Achicar letra">A−</button><span class="size-val">100%</span><button type="button" data-dir="1" aria-label="Agrandar letra">A+</button><button type="button" data-reset class="size-reset" aria-label="Tamaño original">↺</button></div>
         </div>
         <div class="field-block single-only">
         <label class="field">
           <span class="field-label">De</span>
-          <input type="text" id="inputDe" placeholder="Quién la regala" maxlength="40" autocomplete="off">
+          <input type="text" id="inputDe" placeholder="Quién la regala" autocomplete="off">
         </label>
         <div class="size-row" data-size-for="de"><span class="size-label">Tamaño del texto</span><button type="button" data-dir="-1" aria-label="Achicar letra">A−</button><span class="size-val">100%</span><button type="button" data-dir="1" aria-label="Agrandar letra">A+</button><button type="button" data-reset class="size-reset" aria-label="Tamaño original">↺</button></div>
         </div>
         <div class="field-block single-only">
         <label class="field">
           <span class="field-label">Servicio (vale por)</span>
-          <input type="text" id="inputServicio" placeholder="Ej: sauna + masaje de relajación" maxlength="70" autocomplete="off">
+          <input type="text" id="inputServicio" placeholder="Ej: sauna + masaje de relajación" autocomplete="off">
         </label>
         <div class="size-row" data-size-for="servicio"><span class="size-label">Tamaño del texto</span><button type="button" data-dir="-1" aria-label="Achicar letra">A−</button><span class="size-val">100%</span><button type="button" data-dir="1" aria-label="Agrandar letra">A+</button><button type="button" data-reset class="size-reset" aria-label="Tamaño original">↺</button></div>
         </div>
@@ -202,19 +202,19 @@ body.sheet-mode .single-only{display:none!important}
         <div id="sheetForm" class="sheet-only">
           <p class="hint">Rellena solo las tarjetas que necesites: las demás quedan en blanco.</p>
           <fieldset class="slot"><legend>Tarjeta 1</legend>
-            <input type="text" data-slot="0" data-k="para" placeholder="Para" maxlength="40" autocomplete="off" aria-label="Tarjeta 1: Para">
-            <input type="text" data-slot="0" data-k="de" placeholder="De" maxlength="40" autocomplete="off" aria-label="Tarjeta 1: De">
-            <input type="text" data-slot="0" data-k="servicio" placeholder="Servicio (vale por)" maxlength="70" autocomplete="off" aria-label="Tarjeta 1: Servicio">
+            <input type="text" data-slot="0" data-k="para" placeholder="Para" autocomplete="off" aria-label="Tarjeta 1: Para">
+            <input type="text" data-slot="0" data-k="de" placeholder="De" autocomplete="off" aria-label="Tarjeta 1: De">
+            <input type="text" data-slot="0" data-k="servicio" placeholder="Servicio (vale por)" autocomplete="off" aria-label="Tarjeta 1: Servicio">
           </fieldset>
           <fieldset class="slot"><legend>Tarjeta 2</legend>
-            <input type="text" data-slot="1" data-k="para" placeholder="Para" maxlength="40" autocomplete="off" aria-label="Tarjeta 2: Para">
-            <input type="text" data-slot="1" data-k="de" placeholder="De" maxlength="40" autocomplete="off" aria-label="Tarjeta 2: De">
-            <input type="text" data-slot="1" data-k="servicio" placeholder="Servicio (vale por)" maxlength="70" autocomplete="off" aria-label="Tarjeta 2: Servicio">
+            <input type="text" data-slot="1" data-k="para" placeholder="Para" autocomplete="off" aria-label="Tarjeta 2: Para">
+            <input type="text" data-slot="1" data-k="de" placeholder="De" autocomplete="off" aria-label="Tarjeta 2: De">
+            <input type="text" data-slot="1" data-k="servicio" placeholder="Servicio (vale por)" autocomplete="off" aria-label="Tarjeta 2: Servicio">
           </fieldset>
           <fieldset class="slot"><legend>Tarjeta 3</legend>
-            <input type="text" data-slot="2" data-k="para" placeholder="Para" maxlength="40" autocomplete="off" aria-label="Tarjeta 3: Para">
-            <input type="text" data-slot="2" data-k="de" placeholder="De" maxlength="40" autocomplete="off" aria-label="Tarjeta 3: De">
-            <input type="text" data-slot="2" data-k="servicio" placeholder="Servicio (vale por)" maxlength="70" autocomplete="off" aria-label="Tarjeta 3: Servicio">
+            <input type="text" data-slot="2" data-k="para" placeholder="Para" autocomplete="off" aria-label="Tarjeta 3: Para">
+            <input type="text" data-slot="2" data-k="de" placeholder="De" autocomplete="off" aria-label="Tarjeta 3: De">
+            <input type="text" data-slot="2" data-k="servicio" placeholder="Servicio (vale por)" autocomplete="off" aria-label="Tarjeta 3: Servicio">
           </fieldset>
           <button id="clearSheetBtn" class="btn-text" type="button">Vaciar la hoja</button>
         </div>
@@ -363,6 +363,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     clasica: {
       name: "Clásica", src: TEMPLATE_IMAGE_BASE64, refW: 6912, pdfMm: 240, ink: "#5A3566", fechaOn: true,
       keyFields: "spamina_giftcard_fields_v3", keyTpl: "spamina_giftcard_template_v2", note: "",
+      fitW: { para: 0.18, de: 0.22, servicio: 0.44 },   // ancho (fracción de la tarjeta) de cada línea de escritura
       defaults: {
         para:     { x: 0.581, y: 0.192, size: 96, spacing: 0, lineHeight: 1.2,  align: "center" },
         de:       { x: 0.841, y: 0.192, size: 96, spacing: 0, lineHeight: 1.2,  align: "center" },
@@ -371,7 +372,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       }
     },
     navidad: {
-      name: "Navidad", src: XMAS_TEMPLATE_BASE64, refW: 4571, pdfMm: 194, ink: "#575756", fechaOn: false,
+      name: "Navidad", src: XMAS_TEMPLATE_BASE64, refW: 4571, pdfMm: 194, ink: "#575756", fechaOn: false, right: 0.831,   // right = hasta dónde llegan las líneas (fracción del ancho)
       keyFields: "spamina_giftcard_fields_navidad_v1", keyTpl: "spamina_giftcard_template_navidad_v1",
       note: "Esta plantilla ya trae impreso «*Válido por un mes», por eso la fecha viene desactivada.",
       defaults: {
@@ -387,7 +388,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   // están medidas como fracción de la hoja (sobre el PDF original a 600 ppp: 5100×6600 px).
   TEMPLATES.hoja = {
     name: "Imprimible", src: SHEET_TEMPLATE_BASE64, refW: 4571, pdfMm: 215.9, ink: "#575756", fechaOn: false, sheet: true,
-    keyFields: TEMPLATES.navidad.keyFields, keyTpl: "spamina_giftcard_template_hoja_v1",
+    right: 0.831, keyFields: TEMPLATES.navidad.keyFields, keyTpl: "spamina_giftcard_template_hoja_v1",
     note: "Hoja completa con 3 Gift Cards de Navidad para imprimir y recortar. Rellena las que necesites; las demás quedan en blanco. Si un texto es muy largo, se achica solo para no salirse de la línea.",
     defaults: TEMPLATES.navidad.defaults
   };
@@ -395,6 +396,50 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
   const emptySlots = () => [0, 1, 2].map(() => ({ para: "", de: "", servicio: "" }));
   const initialTpl = (function () { const k = loadJSON(KEY_TPL_SEL, "clasica"); return TEMPLATES[k] ? k : "clasica"; })();
   let DEFAULTS = TEMPLATES[initialTpl].defaults;   // posiciones por defecto de la plantilla activa
+  // ---- AJUSTE AUTOMÁTICO DE TEXTO LARGO ------------------------------------------
+  // Sin límite de caracteres: si el texto no cabe en su línea, primero se achica (hasta el 60 %)
+  // y, si aún no cabe, se reparte en varias líneas. Se usa igual en la vista previa y en la exportación.
+  const measureCtx = document.createElement("canvas").getContext("2d");
+  // Espacio disponible (en px de la plantilla, sobre refW) para un campo; 0 = sin límite
+  function roomFor(key, c, tplObj) {
+    if (key === "fecha") return 0;
+    if (tplObj.right) {
+      const r = tplObj.right;
+      const f = c.align === "left" ? r - c.x : c.align === "right" ? c.x - 0.5 : 2 * Math.min(c.x - 0.5, r - c.x);
+      return Math.max(0, f) * tplObj.refW;
+    }
+    return tplObj.fitW && tplObj.fitW[key] ? tplObj.fitW[key] * tplObj.refW : 0;
+  }
+  function fitLayout(txt, c, ft, room) {
+    let px = c.size * ft.s, sp = c.spacing * ft.s, lines = txt.split("\n");
+    const width = (line) => {
+      measureCtx.font = px + "px " + ft.v;
+      if (!sp) return measureCtx.measureText(line).width;
+      const chars = Array.from(line);
+      return chars.reduce((a, ch) => a + measureCtx.measureText(ch).width, 0) + sp * (chars.length - 1);
+    };
+    if (room > 0) {
+      const wMax = Math.max.apply(null, lines.map(width));
+      if (wMax > room) {
+        const f = room / wMax;
+        if (f >= 0.6) { px *= f; sp *= f; }
+        else {
+          px *= 0.6; sp *= 0.6;
+          const out = [];
+          lines.forEach((l) => {
+            let cur = "";
+            l.split(/\s+/).forEach((w) => {
+              const t = cur ? cur + " " + w : w;
+              if (!cur || width(t) <= room) cur = t; else { out.push(cur); cur = w; }
+            });
+            out.push(cur);
+          });
+          lines = out;
+        }
+      }
+    }
+    return { px, sp, lines };
+  }
   const tplOf = (snap) => TEMPLATES[(snap && snap.tpl) || "clasica"] || TEMPLATES.clasica;
   const LABELS = { para: "Para", de: "De", servicio: "Servicio", fecha: "Fecha" };
   const PLACEHOLDERS = { para: "Nombre", de: "Nombre", servicio: "Servicio del regalo", fecha: "Válido por 1 mes a partir de:\nDD/MM/AAAA" };
@@ -504,13 +549,14 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
       if (el.hidden) return;
       const txt = textFor(key, state.values);
       el.classList.toggle("placeholder", !txt);
-      el.innerHTML = esc(txt || PLACEHOLDERS[key]).replace(/\n/g, "<br>");
+      const ft = fontOf(state, cfg);
+      const L = fitLayout(txt || PLACEHOLDERS[key], cfg, ft, roomFor(key, cfg, TEMPLATES[state.tpl]));
+      el.innerHTML = L.lines.map(esc).join("<br>");
       el.style.left = cfg.x * 100 + "%";
       el.style.top = cfg.y * 100 + "%";
-      const ft = fontOf(state, cfg);
       el.style.fontFamily = ft.v;
-      el.style.fontSize = cfg.size * ft.s * scale + "px";
-      el.style.letterSpacing = cfg.spacing * ft.s * scale + "px";
+      el.style.fontSize = L.px * scale + "px";
+      el.style.letterSpacing = L.sp * scale + "px";
       el.style.lineHeight = cfg.lineHeight;
       el.style.textAlign = cfg.align;
       el.style.color = TEMPLATES[state.tpl].ink;
@@ -709,24 +755,17 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     const k = w / tpl.refW;
 
     // Pinta un texto dentro de una caja (ox, oy, bw, bh). Si "fit", lo achica para que quepa en la línea.
-    const paintField = (txt, c, ft, ox, oy, bw, bh, kk, fit) => {
+    const paintField = (txt, c, ft, ox, oy, bw, bh, kk, room) => {
       ctx.fillStyle = tpl.ink;
       ctx.textBaseline = "middle";
       ctx.textAlign = "left";
-      let px = c.size * ft.s * kk, sp = c.spacing * ft.s * kk;
-      const lines = txt.split("\n");
+      const L = fitLayout(txt, c, ft, room);
+      const px = L.px * kk, sp = L.sp * kk, lines = L.lines;
       const measure = (line) => {
         ctx.font = px + "px " + ft.v;
         const chars = Array.from(line), ws = chars.map((ch) => ctx.measureText(ch).width);
         return { chars, ws, total: sp ? ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1) : ctx.measureText(line).width };
       };
-      if (fit) {
-        const room = c.align === "left" ? (SHEET.right - c.x) * bw
-          : c.align === "right" ? (c.x - 0.5) * bw
-          : 2 * Math.min(c.x - 0.5, SHEET.right - c.x) * bw;
-        const wMax = Math.max.apply(null, lines.map((l) => measure(l).total));
-        if (room > 0 && wMax > room) { const f = room / wMax; px *= f; sp *= f; }
-      }
       const lh = px * c.lineHeight;
       const y0 = oy + c.y * bh - (lh * (lines.length - 1)) / 2;
       lines.forEach((line, i) => {
@@ -746,7 +785,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
           const txt = ((sl && sl[key]) || "").trim();
           if (!txt) return;
           const c = snap.fields[key];
-          paintField(txt, c, fontOf(snap, c), SHEET.sx * w, SHEET.sy[i] * h, bw, bh, kk, true);
+          paintField(txt, c, fontOf(snap, c), SHEET.sx * w, SHEET.sy[i] * h, bw, bh, kk, roomFor(key, c, tpl));
         });
       });
     } else {
@@ -754,7 +793,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
         const txt = textFor(key, snap.values);
         if (!txt) return;
         const c = snap.fields[key];
-        paintField(txt, c, fontOf(snap, c), 0, 0, w, h, k, false);
+        paintField(txt, c, fontOf(snap, c), 0, 0, w, h, k, roomFor(key, c, tpl));
       });
     }
     return cv;
@@ -766,7 +805,7 @@ const TEMPLATE_IMAGE_BASE64="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
     ? (snap.values.slots || []).some((sl) => sl.para.trim() || sl.de.trim() || sl.servicio.trim())
     : snap.values.para.trim() && snap.values.de.trim() && snap.values.servicio.trim();
   const needMsg = (snap, verb) => snap.tpl === "hoja" ? "Rellena al menos una tarjeta antes de " + verb + "." : "Rellena Para, De y Servicio antes de " + verb + ".";
-  const safe = (s) => (s || "").trim().replace(/[^a-z0-9áéíóúñü]+/gi, "_").replace(/^_|_$/g, "") || "x";
+  const safe = (s) => (s || "").trim().replace(/[^a-z0-9áéíóúñü]+/gi, "_").replace(/^_|_$/g, "").slice(0, 40).replace(/_$/, "") || "x";
   const fname = (v, ext, tpl) => tpl === "hoja"
     ? "GiftCards_Navidad_hoja_" + ((v.slots || []).map((sl) => safe(sl.para)).filter((n) => n !== "x").slice(0, 3).join("_") || "vacia") + "." + ext
     : (tpl === "navidad" ? "GiftCard_Navidad_" : "GiftCard_SpaMina_") + safe(v.para) + "_de_" + safe(v.de) + "." + ext;
